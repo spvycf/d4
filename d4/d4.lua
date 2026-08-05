@@ -7,23 +7,26 @@
 --有的高级鼠标可能有更多侧键请自行往后尝试678等按键值
 -- 0表示暂时不设置
 
-
--- 按键间隔定义 都是毫秒 一般也不用动
-local KEY_INTERVAL_MS = 50
--- 释放等待轮询间隔 
-local RELEASE_WAIT_POLL_MS = 50
+--基础按键定义
 local SHIFT_KEY = "lshift"
 local CTRL_KEY = "lctrl"
 
 
---x_delta是装备格子的正中心的横向距离的差值
---y_delta是装备格子的正中心的纵向距离的差值，
---如果仍装备执行偏离了 手动调整
+-- 按键间隔定义 都是毫秒 一般不用动
+local KEY_INTERVAL_MS = 50
+-- 释放等待轮询间隔 
+local RELEASE_WAIT_POLL_MS = 50
+
+
+
+--x_delta是背包格子的正中心的横向距离的差值
+--y_delta是背包格子的正中心的纵向距离的差值，
+--如果执行偏离了 手动调整
 --1900 5000是27寸显示器全屏模式下的值。作为参考值。
 local x_delta = 1900
 local y_delta = 5000
 
---重塑按钮的坐标
+-- 重塑按钮的坐标
 local x_chongSu = 0
 local y_chongSu = 0
 -- 嬗变按钮的坐标
@@ -32,14 +35,14 @@ local y_shanBian = 0
 -- 制作神话按钮的坐标
 local x_makeShenHua = 0
 local y_makeShenHua = 0
---清除按钮的坐标
+-- 清除按钮的坐标
 local x_clear = 0
 local y_clear = 0
 
 
 
 -- 以下开始根据情况自己改
---0.获取当前鼠标位置的按键
+-- 0.获取当前鼠标位置的按键
 local getMousePosKey = 3
 -- 1.仍装备触发按键 仍装备请将鼠标放在背包第一个格子正中心然后触发执行
 local dropItemsKey = 0
