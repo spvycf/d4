@@ -6,7 +6,7 @@
 -- 5	鼠标按键 M2 一般第二个侧键
 --有的高级鼠标可能有更多侧键请自行往后尝试678等按键值
 -- 0表示暂时不设置
--- 调整技能顺序或增删技能：只改下方 SKILL_KEY_SEQUENCE、SKILL_KEY_SEQUENCE_SHIFT
+
 
 -- 按键间隔定义 都是毫秒 一般也不用动
 local KEY_INTERVAL_MS = 50
@@ -16,10 +16,6 @@ local SHIFT_KEY = "lshift"
 local CTRL_KEY = "lctrl"
 
 
-
--- 以下开始根据情况自己改
--- 1.仍装备触发按键 仍装备请将鼠标放在背包第一个格子正中心然后触发执行
-local dropItemsKey = -1
 --x_delta是装备格子的正中心的横向距离的差值
 --y_delta是装备格子的正中心的纵向距离的差值，
 --如果仍装备执行偏离了 手动调整
@@ -27,27 +23,44 @@ local dropItemsKey = -1
 local x_delta = 1900
 local y_delta = 5000
 
--- 2.卖装备触发按键 卖装备请将鼠标放在背包第一个格子正中心然后触发执行
-local sellItemsKey = 4  
+--重塑按钮的坐标
+local x_chongSu = 0
+local y_chongSu = 0
+-- 嬗变按钮的坐标
+local x_shanBian = 0
+local y_shanBian = 0
+-- 制作神话按钮的坐标
+local x_makeShenHua = 0
+local y_makeShenHua = 0
+--清除按钮的坐标
+local x_clear = 0
+local y_clear = 0
 
+
+
+-- 以下开始根据情况自己改
+--0.获取当前鼠标位置的按键
+local getMousePosKey = 3
+-- 1.仍装备触发按键 仍装备请将鼠标放在背包第一个格子正中心然后触发执行
+local dropItemsKey = 0
+-- 2.卖装备触发按键 卖装备请将鼠标放在背包第一个格子正中心然后触发执行
+local sellItemsKey = 4
 -- 3.连按鼠标右键 一般用来连续购买装备 鼠标放在需要购买的物品栏上
 local buyItemsKey = 5
+-- 4.批量嬗变
+local shanBianKey = 0
+-- 5.批量制作神话
+local makeShenHuaKey = 0
 
--- 4.技能宏触发按键 按下执行，再按一次取消执行
-local skillsKey = -1
--- 技能组定义第一组：常规按键，按顺序施放
-local SKILL_KEY_SEQUENCE = { "1", "2", "3", "4"}
--- 第二组：需按住 shift 再按（如与鼠标键冲突的技能栏）
-local SKILL_KEY_SEQUENCE_SHIFT = { "5", "6" }
--- 技能轮询间隔 比如放完一整轮技能，下一次再按的间隔 自己看情况微调
-local CYCLE_GAP_MS = 3000
 
-loopActive =false
-loopTimer = nil
 
 
 
 function OnEvent(event, arg)
+    if()event == "MOUSE_BUTTON_PRESSED" and arg == getMousePosKey) then
+        local x, y = GetMousePosition()
+        OutputLogMessage("当前鼠标位置坐标: %d, %d\n", x, y)
+    end
     if (event == "MOUSE_BUTTON_PRESSED" and arg == dropItemsKey) then
         -- d4仍装备
         local x, y = GetMousePosition()
@@ -80,7 +93,60 @@ function OnEvent(event, arg)
             Sleep(KEY_INTERVAL_MS)
             PressAndReleaseMouseButton(3)
             Sleep(KEY_INTERVAL_MS)
-
+          end
+        end
+    end
+    if (event == "MOUSE_BUTTON_PRESSED" and arg == shanBianKey) then
+         -- d4嬗变
+        local x, y = GetMousePosition()
+        for a = 0, 2 do
+          for b = 0, 10 do
+            MoveMouseTo(x + b * x_delta, y + a * y_delta)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(3)
+            Sleep(KEY_INTERVAL_MS)
+            -- 移动到嬗变按钮左击
+            MoveMouseTo(x_shanBian,y_shanBian)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(1)
+            Sleep(KEY_INTERVAL_MS)
+            -- 移动到重塑按钮左击
+            MoveMouseTo(x_chongSu,y_chongSu)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(1)
+            Sleep(KEY_INTERVAL_MS)
+            --点击清除按钮
+            MoveMouseTo(x_clear,y_clear)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(1)
+            Sleep(KEY_INTERVAL_MS)
+          end
+        end
+    end
+    if (event == "MOUSE_BUTTON_PRESSED" and arg == makeShenHuaKey) then
+         -- d4批量制作神话
+        local x, y = GetMousePosition()
+        for a = 0, 2 do
+          for b = 0, 10 do
+            MoveMouseTo(x + b * x_delta, y + a * y_delta)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(3)
+            Sleep(KEY_INTERVAL_MS)
+            -- 移动到制作神话按钮左击
+            MoveMouseTo(x_makeShenHua,y_makeShenHua)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(1)
+            Sleep(KEY_INTERVAL_MS)
+            -- 移动到重塑按钮左击
+            MoveMouseTo(x_chongSu,y_chongSu)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(1)
+            Sleep(KEY_INTERVAL_MS)
+            --点击清除按钮
+            MoveMouseTo(x_clear,y_clear)
+            Sleep(KEY_INTERVAL_MS)
+            PressAndReleaseMouseButton(1)
+            Sleep(KEY_INTERVAL_MS)
           end
         end
     end
