@@ -1,0 +1,27 @@
+key_interval_ms: 50
+loop_interval_ms: 800
+buy_click_count: 33
+
+grid:
+  x_delta: 80
+  y_delta: 80
+  rows: 3
+  cols: 11
+
+modifiers:
+  ctrl: "ctrl"
+
+buttons:
+  chong_su: { x: 0, y: 0 }
+  shan_bian: { x: 0, y: 0 }
+  make_shen_hua: { x: 0, y: 0 }
+  clear: { x: 0, y: 0 }
+
+hotkeys:
+  print_pos: "f8"
+  drop_items: "f9"
+  sell_items: "f12"
+  buy_spam: "f10"
+  shan_bian: "f6"
+  make_shen_hua: "f7"
+  cancel: "esc"
