@@ -14,7 +14,9 @@ local CTRL_KEY = "lctrl"
 
 -- 按键间隔定义 都是毫秒 一般不用动
 local KEY_INTERVAL_MS = 50
--- 释放等待轮询间隔 
+-- 事件循环间隔
+local LOOP_INTERVAL_MS = 800
+-- 释放等待轮询间隔
 local RELEASE_WAIT_POLL_MS = 50
 
 
@@ -60,7 +62,7 @@ local makeShenHuaKey = 0
 
 
 function OnEvent(event, arg)
-    if()event == "MOUSE_BUTTON_PRESSED" and arg == getMousePosKey) then
+    if(event == "MOUSE_BUTTON_PRESSED" and arg == getMousePosKey) then
         local x, y = GetMousePosition()
         OutputLogMessage("当前鼠标位置坐标: %d, %d\n", x, y)
     end
@@ -122,7 +124,7 @@ function OnEvent(event, arg)
             MoveMouseTo(x_clear,y_clear)
             Sleep(KEY_INTERVAL_MS)
             PressAndReleaseMouseButton(1)
-            Sleep(KEY_INTERVAL_MS)
+            Sleep(LOOP_INTERVAL_MS)
           end
         end
     end
@@ -149,7 +151,7 @@ function OnEvent(event, arg)
             MoveMouseTo(x_clear,y_clear)
             Sleep(KEY_INTERVAL_MS)
             PressAndReleaseMouseButton(1)
-            Sleep(KEY_INTERVAL_MS)
+            Sleep(LOOP_INTERVAL_MS)
           end
         end
     end
